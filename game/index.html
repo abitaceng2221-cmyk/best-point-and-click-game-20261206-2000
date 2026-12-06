@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira and the Sunken Bell — a point and click adventure</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Mira and the Sunken Bell, a point and click adventure game">
+  <header id="titlebar">
+    <div id="game-title">Mira and the Sunken Bell</div>
+    <div id="goal-line">Goal: raise the harbour bell before the ship reaches the rocks.</div>
+    <div id="title-buttons">
+      <button id="hint-button" type="button">Hint</button>
+      <button id="restart-button" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="scene-wrap">
+    <div id="scene" role="img" aria-label="Painted adventure scene"></div>
+    <div id="hotspots"></div>
+    <div id="mira" aria-hidden="true"></div>
+    <div id="room-name"></div>
+    <div id="ending-banner" hidden>
+      <h1>The bell rings again</h1>
+      <p id="ending-text"></p>
+      <button id="play-again-button" type="button">Play again</button>
+    </div>
+  </section>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="speaker">Mira</div>
+    <p id="dialogue-text"></p>
+    <div id="verb-line">Click a glowing hotspot. Click an item, then a hotspot, to use it.</div>
+  </section>
+
+  <nav id="inventory-strip" aria-label="Inventory">
+    <span id="inventory-label">Inventory</span>
+    <div id="inventory"></div>
+    <div id="progress"></div>
+  </nav>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
