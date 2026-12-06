@@ -1,0 +1,168 @@
+/* Mira and the Sunken Bell: layout, dialogue bar, inventory strip, hotspot chips. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10182b; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f6ecd7;
+  display: flex;
+  justify-content: center;
+}
+#stage {
+  width: min(1280px, 100vw);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #16213c, #0d1424);
+}
+#titlebar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px 8px;
+}
+#game-title { font-size: 26px; font-weight: bold; letter-spacing: .4px; color: #ffd98a; white-space: nowrap; }
+#goal-line { font-size: 16px; font-style: italic; color: #cfe0f4; flex: 1; }
+#title-buttons button, #play-again-button {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 6px 14px;
+  margin-left: 8px;
+  border-radius: 999px;
+  border: 1px solid #d9b36a;
+  background: #24365e;
+  color: #ffe9b8;
+  cursor: pointer;
+}
+#title-buttons button:hover, #play-again-button:hover { background: #31497c; }
+#scene-wrap {
+  position: relative;
+  margin: 0 14px;
+  border: 3px solid #d9b36a;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 8.1;
+  background: #87b5d6;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+#scene, #scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hotspots { position: absolute; inset: 0; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hotspot .ring {
+  display: block;
+  width: 34px; height: 34px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 225, 150, .95);
+  background: radial-gradient(circle, rgba(255,240,190,.85) 0 26%, rgba(255,210,110,.28) 55%, rgba(255,210,110,0) 72%);
+  box-shadow: 0 0 14px rgba(255, 205, 95, .9);
+  animation: hotspot-pulse 1.8s ease-in-out infinite;
+}
+.hotspot .chip {
+  display: block;
+  margin-top: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(24, 32, 54, .88);
+  border: 1px solid rgba(255, 217, 138, .85);
+  color: #ffeec2;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.hotspot:hover .chip, .hotspot:focus-visible .chip { background: #7a4d16; color: #fff7e0; }
+.hotspot:hover .ring { border-color: #fff3cf; }
+@keyframes hotspot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+#mira {
+  position: absolute;
+  bottom: 4.5%;
+  width: 9.5%;
+  transform: translateX(-50%);
+  transition: left .65s ease-in-out;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 5px rgba(10, 18, 34, .45));
+}
+#mira svg { width: 100%; height: auto; display: block; }
+#room-name {
+  position: absolute;
+  top: 12px; left: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(24, 32, 54, .82);
+  border: 1px solid rgba(255, 217, 138, .7);
+  color: #ffeec2;
+  font-size: 17px;
+  letter-spacing: .6px;
+}
+#ending-banner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(20,30,58,.28), rgba(12,18,36,.78));
+  padding: 30px;
+}
+#ending-banner[hidden] { display: none; }
+#ending-banner h1 { font-size: 54px; margin: 0 0 10px; color: #ffd98a; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+#ending-text { font-size: 21px; max-width: 760px; line-height: 1.45; margin: 0 0 18px; }
+#dialogue {
+  margin: 10px 14px 0;
+  padding: 10px 18px 9px;
+  border: 2px solid #54688f;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1d2c4e, #16233f);
+  min-height: 86px;
+}
+#speaker { font-size: 15px; font-weight: bold; letter-spacing: 1.6px; text-transform: uppercase; color: #ffd98a; }
+#dialogue-text { margin: 3px 0 4px; font-size: 21px; line-height: 1.35; }
+#verb-line { font-size: 14.5px; font-style: italic; color: #a9c2e2; }
+#inventory-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 14px 14px;
+  padding: 9px 16px;
+  border: 2px solid #8a6a35;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #3a2c1c, #2b2013);
+}
+#inventory-label { font-size: 15px; font-weight: bold; letter-spacing: 1.6px; text-transform: uppercase; color: #ffd98a; }
+#inventory { display: flex; gap: 10px; flex: 1; min-height: 62px; align-items: center; }
+.inventory-empty { font-style: italic; color: #cbb489; font-size: 16px; }
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 86px;
+  padding: 5px 2px 4px;
+  border-radius: 10px;
+  border: 2px solid #a07c42;
+  background: #4a3820;
+  color: #ffeec2;
+  font-family: inherit;
+  cursor: pointer;
+}
+.item svg { width: 34px; height: 34px; }
+.item .item-name { font-size: 13.5px; line-height: 1.1; text-align: center; }
+.item:hover { border-color: #ffd98a; }
+.item.selected { border-color: #fff0bd; background: #7a551f; box-shadow: 0 0 12px rgba(255,205,95,.75); }
+#progress { font-size: 15px; color: #e8d5a8; text-align: right; max-width: 300px; }
+@media (max-width: 760px) {
+  #game-title { font-size: 19px; }
+  #goal-line { display: none; }
+  #dialogue-text { font-size: 17px; }
+  .hotspot .chip { font-size: 11.5px; }
+}
